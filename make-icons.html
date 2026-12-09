@@ -1,1 +1,45 @@
-
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สร้างไอคอน KadiPrep</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; line-height: 1.7; }
+  canvas { width: 128px; height: 128px; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.2); display: block; margin: 1rem 0 .5rem; }
+  a.btn { display: inline-block; padding: .75rem 1.2rem; background: #0f766e; color: #fff; border-radius: 10px; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<h2>สร้างไอคอนแอป KadiPrep</h2>
+<p>กดปุ่มดาวน์โหลดให้ครบทั้ง 2 ปุ่ม แล้วนำ 2 ไฟล์ที่ได้ไปอัปโหลดขึ้น GitHub (ห้ามเปลี่ยนชื่อไฟล์)</p>
+<div id="out"></div>
+<script>
+  function draw(size) {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, size, size);
+    g.addColorStop(0, '#14b8a6'); g.addColorStop(1, '#0f766e');
+    x.fillStyle = g; x.fillRect(0, 0, size, size);
+    x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = 'bold ' + Math.round(size * 0.40) + 'px system-ui, sans-serif';
+    x.fillText('฿', size / 2, size * 0.45);
+    x.font = 'bold ' + Math.round(size * 0.095) + 'px system-ui, sans-serif';
+    x.fillText('KADI PREP', size / 2, size * 0.71);
+    return c;
+  }
+  [192, 512].forEach(function (s) {
+    const c = draw(s);
+    const name = 'icon-' + s + '.png';
+    const wrap = document.createElement('div');
+    wrap.appendChild(c);
+    const a = document.createElement('a');
+    a.className = 'btn'; a.textContent = '⬇️ ดาวน์โหลด ' + name;
+    a.download = name; a.href = c.toDataURL('image/png');
+    wrap.appendChild(a);
+    document.getElementById('out').appendChild(wrap);
+  });
+</script>
+</body>
+</html>
