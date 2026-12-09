@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KadiPrep · เตรียมสอบนักวิชาการเงินและบัญชี กรมบังคับคดี</title>
+  <meta name="description" content="แอปเตรียมสอบนักวิชาการเงินและบัญชี กรมบังคับคดี ใช้งานออฟไลน์ได้ พร้อม AI ติวเตอร์">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="KadiPrep">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <div>
+        <div class="brand-title">KadiPrep</div>
+        <div class="brand-sub">นักวิชาการเงินและบัญชี · กรมบังคับคดี</div>
+      </div>
+    </div>
+    <span id="net" class="pill">…</span>
+  </header>
 
+  <main id="view" class="container" tabindex="-1">
+    <div class="empty"><span class="spinner"></span> กำลังโหลด...</div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="เมนูหลัก">
+    <a href="#/library" data-tab="library"><span class="nav-ico">📚</span><span>เนื้อหา</span></a>
+    <a href="#/review" data-tab="review"><span class="nav-ico">🧠</span><span>ทบทวน</span><b id="due-badge" class="badge" hidden>0</b></a>
+    <a href="#/exams" data-tab="exams"><span class="nav-ico">📝</span><span>ข้อสอบ</span></a>
+    <a href="#/settings" data-tab="settings"><span class="nav-ico">⚙️</span><span>ตั้งค่า</span></a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <noscript>กรุณาเปิดใช้งาน JavaScript เพื่อใช้งานแอปนี้</noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
